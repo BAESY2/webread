@@ -29,7 +29,7 @@ function layout(origin: string, title: string, desc: string, body: string, path 
     "<meta property=\"og:title\" content=\"" + esc(title) + "\"><meta property=\"og:description\" content=\"" + esc(desc) + "\"><meta property=\"og:type\" content=\"website\"><meta property=\"og:url\" content=\"" + origin + path + "\">" +
     "<link rel=\"alternate\" type=\"application/json\" title=\"MCP server card\" href=\"/.well-known/mcp/server-card.json\"><link rel=\"service-desc\" type=\"application/json\" href=\"/openapi.json\">" +
     "<style>" + CSS + "</style></head><body><div class=\"w\"><nav class=\"top\"><b><a href=\"/\" style=\"color:inherit;text-decoration:none\">WebRead</a></b><a href=\"/docs\">Docs</a><a href=\"/docs#pricing\">Pricing</a><a href=\"/openapi.json\">OpenAPI</a><a href=\"/llms.txt\">llms.txt</a></nav>" +
-    body + "<footer>WebRead v" + VERSION + " &middot; <a href=\"/terms\">Terms</a> &middot; <a href=\"/privacy\">Privacy</a> &middot; Contact: <a href=\"mailto:" + CONTACT + "\">" + CONTACT + "</a></footer></div></body></html>";
+    body + "<footer>WebRead v" + VERSION + " &middot; <a href=\"/terms\">Terms</a> &middot; <a href=\"/privacy\">Privacy</a> &middot; <a href=\"https://glama.ai/mcp/connectors/io.github.BAESY2/webread\" rel=\"noopener\">Listed on Glama</a> &middot; Contact: <a href=\"mailto:" + CONTACT + "\">" + CONTACT + "</a></footer></div></body></html>";
 }
 
 function tierRows() {
