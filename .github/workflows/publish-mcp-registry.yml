@@ -1,0 +1,21 @@
+# Publishes server.json to the official MCP Registry using GitHub OIDC (no interactive login).
+# Run manually: Actions -> "Publish to MCP Registry" -> Run workflow  (or: gh workflow run publish-mcp-registry.yml)
+name: Publish to MCP Registry
+on:
+  workflow_dispatch: {}
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --help >/dev/null
+      - name: Login (GitHub OIDC)
+        run: ./mcp-publisher login github-oidc
+      - name: Publish
+        run: ./mcp-publisher publish

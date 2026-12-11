@@ -1,0 +1,18 @@
+{
+  "name": "webread",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --minify --outfile=.deploy/worker.js",
+    "build:test": "esbuild test/core.ts --bundle --format=esm --platform=neutral --outfile=.testbuild/core.mjs --log-level=warning",
+    "test": "npm run build:test && node --test test/core.test.mjs test/app.test.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "esbuild": "^0.28.2",
+    "html-rewriter-wasm": "^0.4.1",
+    "typescript": "^7.0.2"
+  }
+}

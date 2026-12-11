@@ -1,0 +1,16 @@
+name = "webread"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "webread"
+database_id = "d368d07d-f238-4c68-86bd-9b1177da536f"
+
+# Secrets (set once):
+#   npx wrangler secret put SALT          # random string, salts IP hashes
+#   npx wrangler secret put ADMIN_TOKEN   # bearer token for /admin/* endpoints

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.BAESY2/webread",
+  "title": "WebRead",
+  "description": "URL to clean Markdown, page metadata/JSON-LD, link extraction and SEO audits for agents.",
+  "version": "1.0.0",
+  "websiteUrl": "https://webread.sbae36175.workers.dev/docs",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://webread.sbae36175.workers.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional: 'Bearer <key>'. Free key (500 calls/day): POST https://webread.sbae36175.workers.dev/v1/keys. Without a key: 50 calls/day per IP.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

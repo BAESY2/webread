@@ -1,0 +1,6 @@
+node_modules/
+.deploy/
+.testbuild/
+.wrangler/
+.dev.vars
+*.log
